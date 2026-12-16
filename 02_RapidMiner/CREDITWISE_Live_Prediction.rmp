@@ -20,15 +20,15 @@
         <parameter key="number_of_examples" value="1"/>
         <parameter key="use_stepsize" value="false"/>
         <list key="function_descriptions">
-          <parameter key="Education" value="&quot;Bachelor&quot;"/>
-          <parameter key="Person Income" value="65000"/>
-          <parameter key="Employee Experience" value="5"/>
+          <parameter key="Education" value="&quot;Master&quot;"/>
+          <parameter key="Person Income" value="77957"/>
+          <parameter key="Employee Experience" value="6"/>
           <parameter key="Home Onwership" value="&quot;RENT&quot;"/>
-          <parameter key="Loan Amount" value="10000"/>
-          <parameter key="Loan Intent" value="&quot;PERSONAL&quot;"/>
-          <parameter key="Loan percentage" value="0.154"/>
-          <parameter key="Credit History" value="4"/>
-          <parameter key="Credit Score" value="720"/>
+          <parameter key="Loan Amount" value="15076"/>
+          <parameter key="Loan Intent" value="&quot;DEBTCONSOLIDATION&quot;"/>
+          <parameter key="Loan percentage" value="0.19"/>
+          <parameter key="Credit History" value="6"/>
+          <parameter key="Credit Score" value="703"/>
         </list>
         <parameter key="add_id_attribute" value="false"/>
         <list key="numeric_series_configuration"/>
@@ -46,7 +46,7 @@
       </operator>
       <operator activated="true" class="blending:generate_columns" compatibility="12.2.002" expanded="true" height="82" name="Generate Attributes" width="90" x="179" y="391">
         <list key="function_descriptions">
-          <parameter key="Demo_Recommendation" value="if([prediction(Loan Status)] == &quot;false&quot;, &quot;Approve&quot;, &quot;Reject&quot;)"/>
+          <parameter key="Demo_Recommendation" value="if([confidence(false)] &gt;= 0.70, &quot;Approve&quot;, if([confidence(false)] &lt;= 0.30, &quot;Reject&quot;, &quot;Manual Review&quot;))"/>
           <parameter key="Demo_Approval_Score" value="[confidence(false)]"/>
           <parameter key="Demo_Rejection_Score" value="[confidence(true)]"/>
         </list>
