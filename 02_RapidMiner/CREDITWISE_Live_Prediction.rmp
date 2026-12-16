@@ -21,14 +21,14 @@
         <parameter key="use_stepsize" value="false"/>
         <list key="function_descriptions">
           <parameter key="Education" value="&quot;Bachelor&quot;"/>
-          <parameter key="Person Income" value="30000"/>
-          <parameter key="Employee Experience" value="2"/>
+          <parameter key="Person Income" value="65000"/>
+          <parameter key="Employee Experience" value="5"/>
           <parameter key="Home Onwership" value="&quot;RENT&quot;"/>
-          <parameter key="Loan Amount" value="15000"/>
+          <parameter key="Loan Amount" value="10000"/>
           <parameter key="Loan Intent" value="&quot;PERSONAL&quot;"/>
-          <parameter key="Loan percentage" value="0.5"/>
-          <parameter key="Credit History" value="2"/>
-          <parameter key="Credit Score" value="580"/>
+          <parameter key="Loan percentage" value="0.154"/>
+          <parameter key="Credit History" value="4"/>
+          <parameter key="Credit Score" value="720"/>
         </list>
         <parameter key="add_id_attribute" value="false"/>
         <list key="numeric_series_configuration"/>
@@ -44,9 +44,27 @@
       <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply Model" width="90" x="313" y="289">
         <list key="application_parameters"/>
       </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.002" expanded="true" height="82" name="Generate Attributes" width="90" x="179" y="391">
+        <list key="function_descriptions">
+          <parameter key="Demo_Recommendation" value="if([prediction(Loan Status)] == &quot;false&quot;, &quot;Approve&quot;, &quot;Reject&quot;)"/>
+          <parameter key="Demo_Approval_Score" value="[confidence(false)]"/>
+          <parameter key="Demo_Rejection_Score" value="[confidence(true)]"/>
+        </list>
+        <parameter key="keep_all_columns" value="true"/>
+        <parameter key="default_time_zone" value="Asia/Calcutta"/>
+      </operator>
+      <operator activated="true" class="blending:select_attributes" compatibility="12.2.002" expanded="true" height="82" name="Select Attributes" width="90" x="447" y="391">
+        <parameter key="type" value="include attributes"/>
+        <parameter key="attribute_filter_type" value="a subset"/>
+        <parameter key="select_attribute" value=""/>
+        <parameter key="select_subset" value="Person Income␞Employee Experience␞Loan Amount␞Loan percentage␞Credit Score␞Credit History␞␞Demo_Recommendation␞Demo_Approval_Score␞Demo_Rejection_Score"/>
+        <parameter key="also_apply_to_special_attributes_(id,_label..)" value="true"/>
+      </operator>
       <connect from_op="Retrieve CREDITWISE_GBT_Trained_Model" from_port="output" to_op="Apply Model" to_port="model"/>
       <connect from_op="Create ExampleSet" from_port="output" to_op="Apply Model" to_port="unlabelled data"/>
-      <connect from_op="Apply Model" from_port="labelled data" to_port="result 1"/>
+      <connect from_op="Apply Model" from_port="labelled data" to_op="Generate Attributes" to_port="table input"/>
+      <connect from_op="Generate Attributes" from_port="table output" to_op="Select Attributes" to_port="example set input"/>
+      <connect from_op="Select Attributes" from_port="example set output" to_port="result 1"/>
       <portSpacing port="source_input 1" spacing="0"/>
       <portSpacing port="sink_result 1" spacing="0"/>
       <portSpacing port="sink_result 2" spacing="0"/>
