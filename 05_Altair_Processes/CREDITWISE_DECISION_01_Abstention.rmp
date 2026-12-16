@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="12.2.002">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="12.2.002" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="12.2.002" expanded="true" height="68" name="Read CSV" width="90" x="45" y="136">
+        <parameter key="csv_file" value="/Users/pavansendhil/CREDITWISE-AI/01_Dataset/CREDITWISE_Validation.csv"/>
+        <parameter key="column_separators" value=","/>
+        <parameter key="trim_lines" value="false"/>
+        <parameter key="multiline_text" value="false"/>
+        <parameter key="use_quotes" value="true"/>
+        <parameter key="quotes_character" value="&quot;"/>
+        <parameter key="escape_character" value="\"/>
+        <parameter key="skip_comments" value="true"/>
+        <parameter key="comment_characters" value="#"/>
+        <parameter key="starting_row" value="1"/>
+        <parameter key="parse_numbers" value="true"/>
+        <parameter key="decimal_character" value="."/>
+        <parameter key="grouped_digits" value="false"/>
+        <parameter key="grouping_character" value=","/>
+        <parameter key="infinity_representation" value=""/>
+        <parameter key="date_format" value=""/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="time_zone" value="Asia/Kolkata"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="encoding" value="UTF-8"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="Loan Status.true.polynominal.attribute"/>
+          <parameter key="1" value="Education.true.polynominal.attribute"/>
+          <parameter key="2" value="Person Income.true.integer.attribute"/>
+          <parameter key="3" value="Employee Experience.true.integer.attribute"/>
+          <parameter key="4" value="Home Onwership.true.polynominal.attribute"/>
+          <parameter key="5" value="Loan Amount.true.integer.attribute"/>
+          <parameter key="6" value="Loan Intent.true.polynominal.attribute"/>
+          <parameter key="7" value="Loan percentage.true.real.attribute"/>
+          <parameter key="8" value="Credit History.true.integer.attribute"/>
+          <parameter key="9" value="Credit Score.true.integer.attribute"/>
+          <parameter key="10" value="Application_ID.true.integer.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+      </operator>
+      <operator activated="true" class="blending:select_attributes" compatibility="12.2.002" expanded="true" height="82" name="Select Attributes" width="90" x="112" y="289">
+        <parameter key="type" value="include attributes"/>
+        <parameter key="attribute_filter_type" value="a subset"/>
+        <parameter key="select_attribute" value=""/>
+        <parameter key="select_subset" value="Application_ID␞Credit History␞Credit Score␞Employee Experience␞Loan Amount␞Loan percentage␞Person Income"/>
+        <parameter key="also_apply_to_special_attributes_(id,_label..)" value="false"/>
+      </operator>
+      <operator activated="true" class="blending:rename" compatibility="12.2.002" expanded="true" height="82" name="Rename" width="90" x="179" y="442">
+        <list key="rename attributes">
+          <parameter key="Person Income" value="Person_Income"/>
+          <parameter key="Employee Experience" value="Employee_Experience"/>
+          <parameter key="Loan Amount" value="Loan_Amount"/>
+          <parameter key="Loan percentage" value="Loan_Percentage"/>
+          <parameter key="Credit History" value="Credit_History"/>
+          <parameter key="Credit Score" value="Credit_Score"/>
+        </list>
+        <parameter key="from_attribute" value=""/>
+        <parameter key="to_attribute" value=""/>
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.002" expanded="true" height="82" name="Multiply" width="90" x="648" y="442"/>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.002" expanded="true" height="82" name="Generate Attributes" width="90" x="313" y="493">
+        <list key="function_descriptions">
+          <parameter key="Z_Income" value="(Person_Income - 79947.495) / 79869.258"/>
+          <parameter key="Z_Experience" value="(Employee_Experience - 5.408) / 6.077"/>
+          <parameter key="Z_LoanAmount" value="(Loan_Amount - 9558.804) / 6286.948"/>
+          <parameter key="Z_LoanPercentage" value="(Loan_Percentage - 0.140) / 0.087"/>
+          <parameter key="Z_CreditHistory" value="(Credit_History - 5.872) / 3.899"/>
+          <parameter key="Z_CreditScore" value="(Credit_Score - 632.872) / 50.331"/>
+          <parameter key="Numerical_Distance" value="sqrt(Z_Income^2 + Z_Experience^2 + Z_LoanAmount^2 + Z_LoanPercentage^2 + Z_CreditHistory^2 + Z_CreditScore^2)"/>
+        </list>
+        <parameter key="keep_all_columns" value="true"/>
+        <parameter key="default_time_zone" value="Asia/Kolkata"/>
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.002" expanded="true" height="82" name="Generate Attributes (2)" width="90" x="380" y="289">
+        <list key="function_descriptions">
+          <parameter key="OOD_Status" value="if(Numerical_Distance &gt; 5.721, &quot;POTENTIAL_OOD&quot;, if(Numerical_Distance &gt; 3.896, &quot;ELEVATED_UNUSUALNESS&quot;, &quot;IN_DISTRIBUTION&quot;))"/>
+          <parameter key="Decision_Support_Status" value="if(Numerical_Distance &gt; 5.721, &quot;ABSTAIN_HIGH_OOD&quot;, if(Numerical_Distance &gt; 3.896, &quot;MANUAL_REVIEW&quot;, &quot;ELIGIBLE_FOR_NORMAL_EVALUATION&quot;))"/>
+        </list>
+        <parameter key="keep_all_columns" value="true"/>
+        <parameter key="default_time_zone" value="Asia/Kolkata"/>
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.2.002" expanded="true" height="68" name="Read CSV (2)" width="90" x="514" y="391">
+        <parameter key="csv_file" value="/Users/pavansendhil/CREDITWISE-AI/01_Dataset/CREDITWISE_Model_Disagreement_Validation.csv"/>
+        <parameter key="column_separators" value=";"/>
+        <parameter key="trim_lines" value="false"/>
+        <parameter key="multiline_text" value="false"/>
+        <parameter key="use_quotes" value="true"/>
+        <parameter key="quotes_character" value="&quot;"/>
+        <parameter key="escape_character" value="\"/>
+        <parameter key="skip_comments" value="true"/>
+        <parameter key="comment_characters" value="#"/>
+        <parameter key="starting_row" value="1"/>
+        <parameter key="parse_numbers" value="true"/>
+        <parameter key="decimal_character" value="."/>
+        <parameter key="grouped_digits" value="false"/>
+        <parameter key="grouping_character" value=","/>
+        <parameter key="infinity_representation" value=""/>
+        <parameter key="date_format" value=""/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="time_zone" value="Asia/Kolkata"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="encoding" value="UTF-8"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="Application_ID.true.integer.attribute"/>
+          <parameter key="1" value="LR_Probability.true.real.attribute"/>
+          <parameter key="2" value="RF_Probability.true.real.attribute"/>
+          <parameter key="3" value="GBT_Probability.true.real.attribute"/>
+          <parameter key="4" value="Model_Disagreement_Pct.true.real.attribute"/>
+          <parameter key="5" value="Disagreement_Status.true.polynominal.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="false"/>
+      </operator>
+      <operator activated="true" class="blending:select_attributes" compatibility="12.2.002" expanded="true" height="82" name="Select Attributes (2)" width="90" x="514" y="493">
+        <parameter key="type" value="include attributes"/>
+        <parameter key="attribute_filter_type" value="a subset"/>
+        <parameter key="select_attribute" value=""/>
+        <parameter key="select_subset" value="Application_ID␞Model_Disagreement_Pct␞Disagreement_Status"/>
+        <parameter key="also_apply_to_special_attributes_(id,_label..)" value="false"/>
+      </operator>
+      <operator activated="true" class="concurrency:join" compatibility="12.2.002" expanded="true" height="82" name="Join" width="90" x="648" y="289">
+        <parameter key="remove_double_attributes" value="true"/>
+        <parameter key="join_type" value="inner"/>
+        <parameter key="use_id_attribute_as_key" value="false"/>
+        <list key="key_attributes">
+          <parameter key="Application_ID" value="Application_ID"/>
+        </list>
+        <parameter key="keep_both_join_attributes" value="false"/>
+      </operator>
+      <operator activated="true" class="blending:generate_columns" compatibility="12.2.002" expanded="true" height="82" name="Generate Attributes (3)" width="90" x="581" y="136">
+        <list key="function_descriptions">
+          <parameter key="Final_Decision_Support_Status" value="if(Numerical_Distance &gt; 5.721, &quot;ABSTAIN_HIGH_OOD&quot;, if(Numerical_Distance &gt; 3.896, &quot;MANUAL_REVIEW&quot;, if(Model_Disagreement_Pct &gt;= 20, &quot;MANUAL_REVIEW_HIGH_DISAGREEMENT&quot;, &quot;ELIGIBLE_FOR_NORMAL_EVALUATION&quot;)))"/>
+        </list>
+        <parameter key="keep_all_columns" value="true"/>
+        <parameter key="default_time_zone" value="Asia/Kolkata"/>
+      </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.002" expanded="true" height="82" name="Write CSV" width="90" x="380" y="85">
+        <parameter key="csv_file" value="/Users/pavansendhil/CREDITWISE-AI/01_Dataset/CREDITWISE_Final_Decision_Intelligence.csv"/>
+        <parameter key="column_separator" value=";"/>
+        <parameter key="write_attribute_names" value="true"/>
+        <parameter key="quote_nominal_values" value="true"/>
+        <parameter key="format_date_attributes" value="true"/>
+        <parameter key="date_format" value="yyyy-MM-dd HH:mm:ss"/>
+        <parameter key="append_to_file" value="false"/>
+        <parameter key="encoding" value="SYSTEM"/>
+      </operator>
+      <connect from_op="Read CSV" from_port="output" to_op="Select Attributes" to_port="example set input"/>
+      <connect from_op="Select Attributes" from_port="example set output" to_op="Rename" to_port="example set input"/>
+      <connect from_op="Rename" from_port="example set output" to_op="Multiply" to_port="input"/>
+      <connect from_op="Multiply" from_port="output 1" to_op="Generate Attributes" to_port="table input"/>
+      <connect from_op="Generate Attributes" from_port="table output" to_op="Generate Attributes (2)" to_port="table input"/>
+      <connect from_op="Generate Attributes (2)" from_port="table output" to_op="Join" to_port="left"/>
+      <connect from_op="Read CSV (2)" from_port="output" to_op="Select Attributes (2)" to_port="example set input"/>
+      <connect from_op="Select Attributes (2)" from_port="example set output" to_op="Join" to_port="right"/>
+      <connect from_op="Join" from_port="join" to_op="Generate Attributes (3)" to_port="table input"/>
+      <connect from_op="Generate Attributes (3)" from_port="table output" to_op="Write CSV" to_port="input"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+    </process>
+  </operator>
+</process>
