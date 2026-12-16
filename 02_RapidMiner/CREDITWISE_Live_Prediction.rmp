@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="12.2.002">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="12.2.002" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="retrieve" compatibility="12.2.002" expanded="true" height="68" name="Retrieve CREDITWISE_GBT_Trained_Model" width="90" x="179" y="136">
+        <parameter key="repository_entry" value="CREDITWISE_GBT_Trained_Model"/>
+      </operator>
+      <operator activated="true" class="utility:create_exampleset" compatibility="12.2.002" expanded="true" height="68" name="Create ExampleSet" width="90" x="112" y="289">
+        <parameter key="generator_type" value="attribute functions"/>
+        <parameter key="number_of_examples" value="1"/>
+        <parameter key="use_stepsize" value="false"/>
+        <list key="function_descriptions">
+          <parameter key="Education" value="&quot;Bachelor&quot;"/>
+          <parameter key="Person Income" value="30000"/>
+          <parameter key="Employee Experience" value="2"/>
+          <parameter key="Home Onwership" value="&quot;RENT&quot;"/>
+          <parameter key="Loan Amount" value="15000"/>
+          <parameter key="Loan Intent" value="&quot;PERSONAL&quot;"/>
+          <parameter key="Loan percentage" value="0.5"/>
+          <parameter key="Credit History" value="2"/>
+          <parameter key="Credit Score" value="580"/>
+        </list>
+        <parameter key="add_id_attribute" value="false"/>
+        <list key="numeric_series_configuration"/>
+        <list key="date_series_configuration"/>
+        <list key="date_series_configuration (interval)"/>
+        <parameter key="date_format" value="yyyy-MM-dd HH:mm:ss"/>
+        <parameter key="time_zone" value="Asia/Calcutta"/>
+        <parameter key="column_separator" value=","/>
+        <parameter key="parse_all_as_nominal" value="false"/>
+        <parameter key="decimal_point_character" value="."/>
+        <parameter key="trim_attribute_names" value="true"/>
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply Model" width="90" x="313" y="289">
+        <list key="application_parameters"/>
+      </operator>
+      <connect from_op="Retrieve CREDITWISE_GBT_Trained_Model" from_port="output" to_op="Apply Model" to_port="model"/>
+      <connect from_op="Create ExampleSet" from_port="output" to_op="Apply Model" to_port="unlabelled data"/>
+      <connect from_op="Apply Model" from_port="labelled data" to_port="result 1"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+      <portSpacing port="sink_result 2" spacing="0"/>
+    </process>
+  </operator>
+</process>
