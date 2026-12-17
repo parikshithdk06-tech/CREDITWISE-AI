@@ -17,6 +17,7 @@ CREDITWISE AI combines three machine-learning models, an uncertainty-aware decis
 | Model prediction CSV | [05_Exports/model_predictions.csv](05_Exports/model_predictions.csv) |
 | Governance CSV | [01_Dataset/CREDITWISE_Final_Decision_Intelligence.csv](01_Dataset/CREDITWISE_Final_Decision_Intelligence.csv) |
 | Technical implementation and demo | [Mendix handoff](04_Mendix/IMPLEMENTATION_HANDOFF.md) |
+| Runtime screenshot evidence | [Screenshot gallery](04_Mendix/screenshots/README.md) |
 | ML evaluation / model card | [ML evaluation report](02_RapidMiner/ML_EVALUATION_REPORT.md) |
 | Governance and responsible-AI evidence | [Governance validation report](03_Decision_Engine/GOVERNANCE_VALIDATION_REPORT.md) |
 
@@ -132,9 +133,36 @@ A fresh-machine import of the exact v1.2 package has not been independently smok
 5. **CAM:** Generate CAM opens the selected applicant's memo preview, not an automatically generated PDF.
 6. **What-if:** return to Review and show the arithmetic scenarios; 20,000 original loan, 35.85% loan-to-income ratio, 18,000/32.27% after 10% reduction and 16,000/28.68% after 20% reduction. This does not change the original record, scores or review route.
 
-### Actual local runtime screenshots (earlier prototype checkpoint)
+### Runtime screenshot gallery
 
-These images document tested features before the v1.2 dashboard and Confidence Shield enhancements; the latest interface is available in the deployed application.
+These are genuine developer-captured screenshots from 17 December 2026. Environment and checkpoint are indicated below. The enhanced dashboard and Confidence Shield were captured locally; the other cloud screenshots document the earlier successfully deployed and populated prototype. They are evidence of observed UI behavior, not an independent end-to-end test of the released v1.2 package.
+
+**Executive dashboard — local enhanced prototype**
+
+![Executive dashboard with four governance KPIs and OOD detection donut chart](04_Mendix/screenshots/executive-dashboard-local.webp)
+
+**AI Confidence Shield — local CAM, before final styling**
+
+![Confidence Shield human-review warning and abstention badge](04_Mendix/screenshots/confidence-shield-cam-local.webp)
+
+**Decision Intelligence — cloud applicant review**
+
+![Cloud review shows OOD flags, abstention and senior-review routing](04_Mendix/screenshots/decision-intelligence-cloud.webp)
+
+**Additional runtime evidence**
+
+| Screenshot | Environment / checkpoint | Evidence |
+|---|---|---|
+| [Explainability and what-if simulator](04_Mendix/screenshots/explainability-what-if-cloud.webp) | Cloud, earlier checkpoint | Imported model and governance presence, unverified labels, rule-based indicators and illustrative 10%/20% loan reductions; no ML re-scoring. |
+| [Officer Decision Audit Trail](04_Mendix/screenshots/officer-audit-trail-local.webp) | Local, earlier checkpoint | Demo officer referral records, prior recommendations, reasons and dates. Earlier demo-only recommendations do not establish verified class semantics. |
+| [ML predictions import](04_Mendix/screenshots/ml-import-cloud.webp) | Cloud, earlier checkpoint | 6,750 rows detected and imported, zero skipped. |
+| [Decision Intelligence import](04_Mendix/screenshots/governance-import-cloud.webp) | Cloud, earlier checkpoint | 6,750 rows updated, zero skipped. |
+
+[Browse all screenshots and evidence captions](04_Mendix/screenshots/README.md).
+
+### Earlier local runtime screenshots
+
+The following images preserve the earlier tested prototype checkpoint.
 
 **Normal applicant review**
 
