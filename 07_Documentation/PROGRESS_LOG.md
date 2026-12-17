@@ -2,7 +2,7 @@
 
 Update this file after each work session. Record actual evidence; do not mark work complete based on intention.
 
-## Current baseline
+## Initial baseline (14 December 2026; historical)
 - [x] GitHub repository created (private): https://github.com/parikshithdk06-tech/CREDITWISE-AI
 - [ ] Repository shared with all three members
 - [ ] Candidate CSV downloaded and original preserved
@@ -108,3 +108,17 @@ Revised task allocation: busy teammate is the ML workstream owner; the Mendix in
 - Developer reported final native Commit and Push and export completed after the test. Requested final package filename: `CREDITWISE_AI_Final_v2.mpk`, No data; confirm actual filename. Final native commit hash not available; binary not uploaded to GitHub or independently reopened. Package must be submitted separately (along with canonical CSVs), or manually uploaded if repository permissions and size allow.
 - Submission deadline: 17:15 IST. Freeze optional features. Final prototype supports batch predictions, decision intelligence, human decision/audit, CAM preview and illustrative what-if arithmetic. Advanced monitoring remains offline; no live inference, automated PDF generation, model-based counterfactual, verified label semantics, or production lending claim.
 - For exact startup and demo sequence, see [Mendix handoff](../04_Mendix/IMPLEMENTATION_HANDOFF.md).
+
+
+## 17 December 2026 — enhanced Mendix Cloud deployment and v1.2 release
+
+**Completed, based on developer screenshots and confirmations:**
+- Initial Sandbox deployment and submitted application link: https://creditwiseai-sandbox.mxapps.io/. Both canonical CSV imports completed in the cloud: 6,750 new model applications, 6,750 governance updates, zero skipped for both. Application 44221 was shown in the hosted review/CAM with POTENTIAL_OOD, ABSTAIN_HIGH_OOD and Senior Review.
+- Added visible rule-based indicators to Review with a prototype/no-ML-attribution disclaimer; illustrative what-if calculator retained.
+- Enhanced `DashboardSummary` and `DS_DashboardSummary` with calculated OOD and abstention counts. Reused `Home_Web` for four live KPI cards. Updated `DS_RiskDistribution` to a two-category OOD donut chart instead of misleading low/medium/high risk classifications.
+- Added amber conditional AI Confidence Shield in `LoanApplication_CAM` for OOD or abstention. Positive local test on ID 44221 reported successful; not an approval gate or recalibrated confidence score.
+- Local 20:23 IST test: 6,753 total, 338 OOD flagged, 69 abstentions, 6,749 pending decisions; donut chart 6,415 not flagged (94.99%), 338 flagged (5.01%). These are local runtime counts, not canonical export or independently verified cloud counts.
+- Developer reported enhanced publish succeeded and live application works. Published [v1.2 pre-release](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.2) with `CREDITWISE_AI_Final_v4.mpk` (40.6 MB), release screenshot 20:47 IST. The earlier v1.0 package remains a backup. Latest native revision and fresh-machine package import not independently verified.
+- Updated README and Mendix handoff to match enhanced release; canonical ML and governance files preserved unchanged.
+
+**Final checks:** Verify latest cloud dashboard, selected CAM, officer decision/audit on an authorized designated demo record, and judge login; capture actual enhanced screenshots. Do not reimport populated cloud data or claim the warning enforces lending eligibility. No further feature development recommended for this academic demonstration. Organizers must permit any post-submission updates. Model labels remain unverified; no live ML scoring, model-based counterfactual or production readiness claim.
