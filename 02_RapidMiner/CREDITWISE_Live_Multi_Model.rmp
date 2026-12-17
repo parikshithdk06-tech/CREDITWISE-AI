@@ -70,7 +70,7 @@
         <list key="function_descriptions">
           <parameter key="LR_False" value="[confidence(false)]"/>
           <parameter key="LR_True" value="[confidence(true)]"/>
-          <parameter key="LR_Prediction" value="[prediction(Loan Status)]"/>
+          <parameter key="LR_Prediction" value="if([confidence(true)] &gt; 0.5, &quot;true&quot;, &quot;false&quot;)"/>
         </list>
         <parameter key="keep_all_columns" value="true"/>
         <parameter key="default_time_zone" value="Asia/Calcutta"/>
