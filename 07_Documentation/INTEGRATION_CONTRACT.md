@@ -2,6 +2,12 @@
 
 This contract connects Team 1's ML exports, Team 2's decision-engine outputs and Team 3's Mendix entities. Finalise exact fields after inspecting the downloaded dataset.
 
+## Current implementation clarification — v1.2 (17 December 2026)
+
+The schema below retains the earlier proposed contract for reproducibility. Where it differs from the actual export, use the canonical CSV headers and [Mendix handoff](../04_Mendix/IMPLEMENTATION_HANDOFF.md). The source label semantics are **UNVERIFIED**. False/0 = simulated approval and True/1 = simulated rejection is a demonstration convention, NOT a validated interpretation of the source target. Preserve the six raw score columns and raw class predictions; the deployed app does not enable demo mapping for the imported validation records. Do not describe raw class scores as calibrated approval or default probabilities.
+
+Actual canonical inputs: `05_Exports/model_predictions.csv` (comma) and `01_Dataset/CREDITWISE_Final_Decision_Intelligence.csv` (semicolon), each 6,750 unique matching Application_ID values. In the initial cloud import, 6,750 applications were created and 6,750 governance updates applied, zero skipped each. No row-order join. `Model_Disagreement_Pct` from governance maps to `Model_Disagreement_PP` in Mendix. The implemented final routing uses numerical OOD and model disagreement; the proposed risk profiles, low-confidence calibration and complete risk tiers are not verified live. The v1.2 governance dashboard displays database counts of OOD_Flag and Abstention_Flag plus total and pending officer decisions; the CAM Confidence Shield uses the logical OR of those flags and is only an informational warning.
+
 ## Identifiers
 - `Application_ID`: text, unique and stable across every export.
 - Never rely on CSV row order as the identifier.
@@ -27,11 +33,11 @@ Additional fields:
 - `Age`, `Gender`: Fairness-audit fields only; not primary model inputs. Availability depends on the complete audit dataset.
 - `Actual_Label`: Historical approval outcome, offline evaluation only. Never use as a live inference input.
 
-Project convention (Member 1 override): False / 0 = APPROVED; True / 1 = REJECTED. Original publisher documentation has not been independently confirmed. All approval scores must use confidence(false); rejection scores use confidence(true). Do not swap raw class confidence values. Boolean model predictions retain raw label semantics (false = approved, true = rejected). Existing exports must be checked and regenerated if their approval-score direction is inconsistent. Probability spread is unchanged by consistently complementing all three scores, but directional decision tiers are not.
+Historical demo-only convention (Member 1 override): False / 0 = simulated APPROVED; True / 1 = simulated REJECTED. Original publisher semantics are unverified and reported source information conflicts with this convention. Do not swap raw scores or treat either class as verified lending approval/rejection. Probability spread is unchanged by consistently complementing all three scores, but directional decision tiers are not. Any future change to class interpretation requires source verification and explicit documented mapping.
 
 ## Model outputs
 
-All three models must produce approval scores (confidence(false)) on a 0–1 scale. These are uncalibrated unless calibration is demonstrated.
+The historical design proposed approval-support scores from confidence(false). Actual runtime preserves the raw False and True confidence pairs on a 0–1 scale. Their lending interpretation remains unverified and they are not calibrated approval probabilities.
 
 | Field | Type | Owner | Notes |
 |---|---|---|---|
@@ -86,7 +92,7 @@ Selected_Model and Predicted_Class are not required in the initial three-model e
 
 ### Implementation status
 
-The current prototype implements numerical OOD classification, OOD-based abstention, and risk-profile thresholds. Model disagreement, low-confidence detection, and complete integrated tiering remain pending model predictions and validation.
+The final validation export integrates numerical OOD classification, OOD-based abstention and model disagreement (see rules and counts below). Model predictions and governance outputs have been imported into the live academic Mendix app. Low-confidence calibration and fully integrated risk-profile tiering remain unverified/deferred.
 
 ## Human workflow fields
 | Field | Type | Notes |
