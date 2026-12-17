@@ -4,6 +4,18 @@ You are supporting **Team Member 3**, responsible for building the CREDITWISE AI
 
 Read `MASTER_CONTEXT.md` first. Project: **CREDITWISE AI: Governed, Explainable & Responsible Loan Decision Intelligence System**. Approved problem statement: **Loan Approval**. Target demo: 18 December 2026.
 
+## As-built status — final enhanced pre-release v1.2 (17 December 2026)
+
+This is a current implementation checkpoint; the original required feature scope below is retained as a planning record, not a claim that every proposed feature is delivered.
+
+- `Home_Web`: four live database-derived KPIs from `DS_DashboardSummary`, OOD donut from `DS_RiskDistribution`.
+- `LoanApplication_Review`: raw three-model scores, governance flags, human decision, prototype rule indicators and illustrative arithmetic what-if scenarios.
+- `LoanApplication_CAM`: read-only memo preview and conditional amber Confidence Shield for OOD or abstention, in addition to the existing purple abstention warning.
+- `ACT_ImportModelPredictions` and `ACT_ImportDecisionIntelligence`: canonical CSV batch import keyed by Application_ID; each completed for 6,750 cloud applications, zero skipped.
+- `ACT_OpenOfficerDecision` / `ACT_SubmitOfficerDecision`: human decision and audit record creation; earlier local referral/audit tested, latest cloud audit needs final verification.
+- The developer confirmed the enhanced [live Sandbox](https://creditwiseai-sandbox.mxapps.io/) works. [v1.2 release](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.2) contains `CREDITWISE_AI_Final_v4.mpk`; v1.0 is backup. Update the original working app only if needed; don't rebuild or reimport data unnecessarily.
+- Actual build details, evidence and limitations: [Implementation handoff](04_Mendix/IMPLEMENTATION_HANDOFF.md). Offline ML/fairness/drift validation is not a live scoring/monitoring pipeline; no automated PDF, calibrated lending probabilities or verified label semantics. Human review required.
+
 ## Your ownership
 Build a polished, working, responsive loan-officer workbench in Mendix. Prioritise a reliable end-to-end demo. Do not wait for the ML export: begin with clearly labelled mock/demo records, then replace them with the agreed scored CSV.
 
