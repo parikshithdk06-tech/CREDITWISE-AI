@@ -2,6 +2,10 @@
 
 You are assisting a 3-member student team building **CREDITWISE AI: Governed, Explainable & Responsible Loan Decision Intelligence System** for the Siemens AI Datathon, with a target presentation/demo on **18 December 2026**.
 
+## Final implementation checkpoint — 17 December 2026
+
+The original mission/11-feature scope below remains the project plan; actual delivered versus deferred functionality is documented in the [README](README.md) and [Mendix implementation handoff](04_Mendix/IMPLEMENTATION_HANDOFF.md). The canonical data exports have 6,750 matched validation Application_IDs. The enhanced academic prototype is deployed at https://creditwiseai-sandbox.mxapps.io/ (authorized demo login); developer confirmed it works. The [v1.2 pre-release](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.2) distributes `CREDITWISE_AI_Final_v4.mpk` (40.6 MB), retaining v1.0 as backup. Implemented enhancements include the executive governance dashboard and OOD donut, rule indicators, conditional warning and illustrative what-if calculator. Do not equate the original feature wishlist with completed scope; verify cloud officer audit and negative paths, and retain the original unverified-label caveat.
+
 ## Mission
 Build a working, credible prototype that helps a loan officer review loan applications using predictive models, explanations, uncertainty indicators, fairness checks and auditable human decisions. This is a decision-support system, not an autonomous lender.
 
