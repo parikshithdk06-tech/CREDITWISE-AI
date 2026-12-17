@@ -90,3 +90,12 @@ Revised task allocation: busy teammate is the ML workstream owner; the Mendix in
 - Raw-True validation ROC-AUC/F1/Brier: LR 0.7853/0.5507/0.1297, RF 0.8567/0.6269/0.0969, GBT 0.8771/0.6810/0.0917. GBT best validation AUC/F1/Brier; RF highest accuracy. Held-out GBT 87.47% accuracy and .891 ROC-AUC remain original team-reported; held-out score-level AP/calibration not independently verified.
 - No model retraining, label reversal, canonical input changes or newly generated test scores. Live Altair process depends on original trained repository object. All raw label semantics remain UNVERIFIED; no default probability or real lending claim.
 - Latest submission deadline communicated by developer: 17:00 IST, 17 Dec. Final Mendix native merge and package remain separate from GitHub documentation branch.
+
+
+## 17 December 2026 — final CAM and Mendix export
+
+- Added `MyFirstModule.LoanApplication_CAM` and `btnGenerateCAM` on `LoanApplication_Review`; original human-decision workflow preserved. CAM contains the existing selected-applicant read-only fields, explicit unverified-label notice and purple abstention warning.
+- Runtime test at 16:48 IST: Generate CAM opened ID 44221, with OOD/abstention flags, distance 7.47 and Senior Review recommendation. Automated PDF/document generation not implemented; this is a memo display.
+- Native Commit and Push at 16:53 IST confirmed by empty Changes panel and zero incoming/outgoing. Commit message: Add Credit Assessment Memo and integrate applicant review workflow. Latest native hash not captured. Developer subsequently reported final no-data .mpk export complete; binary remains local, not verified in GitHub. Inline styling change was not separately runtime-tested.
+- Final deadline revised to 17:15 IST. Counterfactual, dynamic offers and advanced monitoring UI remain deferred. Supplemental ML/governance validation artifacts are offline; original label semantics remain unverified. No automated credit decisions or production deployment.
+- Final instructions and evidence: [Mendix handoff](../04_Mendix/IMPLEMENTATION_HANDOFF.md).
