@@ -1,53 +1,161 @@
 # CREDITWISE AI
-**Governed, Explainable & Responsible Loan Decision Intelligence System**
+### Governed, explainable and human-supervised loan decision intelligence
 
-A student-built, human-governed loan decision-support prototype for the Siemens AI Datathon. The system uses historical loan approval outcomes to support (not replace) loan officers.
+**Siemens AI Datathon 2026 | Academic prototype | Demo: 18 December 2026**
 
-## Project status
-- Problem statement: Loan Approval (selected from the organiser-provided list).
-- Current phase: setup and implementation.
-- Team: 3 members.
-- Target demo: 18 December 2026.
-- Core tools: Altair AI Studio (formerly RapidMiner) and Mendix.
-- Dataset candidate: [Loan Approval Dataset (Kaggle)](https://www.kaggle.com/datasets/muhammadmusharraf444/loan-approval-dataset), reported as approximately 45,002 rows and 14 features. Verify the downloaded file's actual schema before building workflows. Treat it as a synthetic/community benchmark, not real bank data.
+CREDITWISE AI combines three machine-learning models, an uncertainty-aware decision-support layer and a Mendix officer workbench. Instead of silently automating lending decisions, the prototype identifies potentially unfamiliar applicants and model disagreement, presents source scores and governance evidence, and records the human officer's decision and rationale.
 
-## Repository structure
-```text
-CREDITWISE_AI/
-├── 01_Dataset/          # Original and cleaned data; do not overwrite raw source
-├── 02_RapidMiner/       # AI Studio processes, models, evaluation outputs
-├── 03_Decision_Engine/  # Rules, thresholds, fairness, OOD, counterfactual logic
-├── 04_Mendix/           # Mendix app notes, exports, screenshots and implementation
-├── 05_Exports/          # Scored applicant CSVs and integration-ready files
-├── 06_Presentation/     # Demo script, slides, screenshots
-├── 07_Documentation/    # Data dictionary, architecture, assumptions, test evidence
-├── MASTER_CONTEXT.md
-├── TEAM1_CONTEXT_ML.md
-├── TEAM2_CONTEXT_DECISION_INTELLIGENCE.md
-└── TEAM3_CONTEXT_MENDIX.md
+> **Scope:** Working batch-integration prototype, not a production lending system. Class-label semantics remain unverified; raw False/True scores are preserved without swapping them. Human oversight is mandatory.
+
+## Get started
+
+| Resource | Link |
+|---|---|
+| Submission package (Mendix, 40.6 MB) | [Download CREDITWISE_AI_Final_v2.mpk from release v1.0](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.0) |
+| Model prediction CSV | [05_Exports/model_predictions.csv](05_Exports/model_predictions.csv) |
+| Governance CSV | [01_Dataset/CREDITWISE_Final_Decision_Intelligence.csv](01_Dataset/CREDITWISE_Final_Decision_Intelligence.csv) |
+| Technical implementation and demo | [Mendix handoff](04_Mendix/IMPLEMENTATION_HANDOFF.md) |
+| ML evaluation / model card | [ML evaluation report](02_RapidMiner/ML_EVALUATION_REPORT.md) |
+| Governance and responsible-AI evidence | [Governance validation report](03_Decision_Engine/GOVERNANCE_VALIDATION_REPORT.md) |
+
+The published v1.0 pre-release contains the final native Mendix application package, alongside the GitHub source archive. The package was exported **without data**; reimport the two CSVs to rebuild the demonstration data. The earlier handoff describes the pre-release export checkpoint. Repository and release access require appropriate GitHub permissions.
+
+## System architecture
+
+```mermaid
+flowchart LR
+    A["Loan-status benchmark"] --> B["Altair AI Studio: preprocess and score"]
+    B --> C["LR, RF, GBT raw scores"]
+    C --> D["Decision Intelligence: OOD and disagreement"]
+    C --> E["Model predictions CSV"]
+    D --> F["Governance CSV"]
+    E --> G["Mendix: join by Application_ID"]
+    F --> G
+    G --> H["Applicant review and CAM"]
+    H --> I["Human officer decision"]
+    I --> J["Timestamped audit trail"]
+    H --> K["Illustrative what-if calculator"]
 ```
 
-## Team responsibilities
-- **Team Member 1 (you): ML & Data Engineering** — dataset, preprocessing, Logistic Regression, Random Forest, Gradient Boosted Trees, evaluation, probability exports.
-- **Team Member 2: Advanced Decision Intelligence** — data dictionary, risk appetite, uncertainty/OOD, fairness, reason codes, counterfactuals, dynamic offer simulations, drift and automation-bias monitoring.
-- **Team Member 3: Mendix Application** — responsive workbench, dashboards, applicant review, CAM, human override/audit and monitoring pages.
+**Technology:** Altair AI Studio (formerly RapidMiner), Mendix Studio Pro **11.12.9 Beta**, CSV batch integration, Git/GitHub, and Python 3.9+ standard-library scripts for offline reproducibility.
 
-## First shared rules
-1. Keep the raw CSV unchanged in `01_Dataset/`.
-2. Never use the target label (`Actual_Label`) as an input to live applicant scoring.
-3. Check feature availability timing and remove post-decision leakage. In particular, investigate whether `loan_int_rate` is only assigned after approval.
-4. Keep demographic attributes such as Gender out of the primary prediction model initially, but use suitable available fields for a carefully described fairness audit.
-5. Historical approval labels are not repayment/default labels. Do not claim default prediction.
-6. Human officers make final decisions. AI outputs are recommendations, not binding decisions.
-7. Label simulated batches, simulated officer activity, and assumed offer terms as simulations.
-8. Every member must commit their work to the appropriate folder and update `07_Documentation/PROGRESS_LOG.md`.
+## Demonstrated capabilities
 
-## How to collaborate
-- Create branches such as `team1-ml`, `team2-decision-engine`, `team3-mendix`.
-- Commit small, descriptive changes.
-- Do not commit passwords, API keys, private applicant data, or credentials.
-- Before merging, pull the latest `main`, resolve conflicts, and add a short progress-log entry.
-- Use the three role-specific context files as the starting prompt/context in each member's ChatGPT.
+| Feature | Current status |
+|---|---|
+| Logistic Regression, Random Forest and Gradient Boosted Trees | Imported validation predictions and raw class confidence pairs displayed; GBT selected by the ML workstream |
+| Decision Intelligence | Numerical OOD, disagreement, final support status and senior-review abstention imported |
+| Applicant review / dashboard | Implemented; applicant-level review tested with normal and OOD examples |
+| Human-in-the-loop | Senior referral with reason and separate officer decision tested |
+| Audit trail | Officer referral success and associated audit record confirmed by developer |
+| Credit Assessment Memo (CAM) | Applicant-linked, read-only on-screen preview tested |
+| Counterfactual what-if | Tested preset loan reduction arithmetic at 10% and 20%; no ML re-scoring or approval promise |
+| Explainability, fairness and monitoring | Reproducible **offline** rule indicators, subgroup diagnostics and training-reference mean comparisons; not integrated live dashboards |
+| Risk-appetite profiles, calibrated confidence shield, live inference and dynamic offers | Partial, deferred or unverified; not claimed as production-ready |
 
-## Integration contract
-The shared application-level field contract is in `07_Documentation/INTEGRATION_CONTRACT.md`. Agree on exact column names and types before exporting/importing data. If the dataset does not contain a field (for example, loan tenure), do not fabricate it as an observed fact; either omit it or mark it explicitly as a simulation assumption.
+## Data and integration evidence
+
+The community benchmark is the [Loan Approval Dataset](https://www.kaggle.com/datasets/muhammadmusharraf444/loan-approval-dataset). The repository's verified split files contain 45,000 records (31,500 train, 6,750 validation and 6,750 test), with disjoint application IDs. Source permission and exact class semantics require confirmation.
+
+- Both canonical validation exports contain **6,750 unique matching Application_ID values**; zero blank, duplicate or unmatched IDs.
+- All six model score columns are finite and within [0,1]; complementary score pairs sum to one within numerical tolerance.
+- Numerical distance, raw prediction disagreement, score spread and final governance routing were independently cross-checked on all 6,750 rows.
+- 16 synthetic governance logic checks and five deterministic ML metric checks passed. These are offline checks, not comprehensive Mendix runtime or production tests.
+
+### Model comparison (validation export, raw True class)
+
+| Model | Accuracy | ROC-AUC | F1 | Brier score ↓ |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 81.60% | 0.7853 | 0.5507 | 0.1297 |
+| Random Forest | **87.76%** | 0.8567 | 0.6269 | 0.0969 |
+| Gradient Boosted Trees | 86.86% | **0.8771** | **0.6810** | **0.0917** |
+
+GBT was selected for stronger validation discrimination and F1, not highest accuracy alone. The original ML team separately reported held-out GBT test accuracy of **87.47%** and ROC-AUC of **0.891**; held-out scores were not available for independent recomputation. Neither set establishes calibrated loan-approval or default probabilities.
+
+### Decision-support outcomes (6,750 validation applicants)
+
+| Final support status | Count | Share |
+|---|---:|---:|
+| Eligible for normal evaluation | 5,189 | 76.87% |
+| Manual review — high disagreement | 1,223 | 18.12% |
+| Manual review — elevated unusualness | 270 | 4.00% |
+| Abstain — high OOD | 68 | 1.01% |
+| **Total** | **6,750** | **100.00%** |
+
+Normal-evaluation eligibility is **not an approval**. High OOD takes precedence over disagreement. A low-confidence cutoff was investigated offline; it was not independently calibrated or deployed to the Mendix runtime.
+
+![Validation governance route distribution and rule indicators](03_Decision_Engine/governance_validation_chart.svg)
+
+Full evidence: [ML evaluation report](02_RapidMiner/ML_EVALUATION_REPORT.md) · [Governance validation report](03_Decision_Engine/GOVERNANCE_VALIDATION_REPORT.md).
+
+## Run the Mendix demonstration
+
+1. Download `CREDITWISE_AI_Final_v2.mpk` from [release v1.0](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.0). Import/open it in Mendix Studio Pro **11.12.9 Beta**.
+2. Run the application locally and select **View App**. Do not assume the developer's localhost is remotely hosted.
+3. From Loan Applications, use the existing model import workflow to upload [model_predictions.csv](05_Exports/model_predictions.csv) (**comma delimiter**).
+4. Use the Decision Intelligence import workflow to upload [CREDITWISE_Final_Decision_Intelligence.csv](01_Dataset/CREDITWISE_Final_Decision_Intelligence.csv) (**semicolon delimiter**).
+5. Import/join by `Application_ID`, never row order. Verify raw-score and governance presence on a known ID. The no-data package does not contain the developer's local audit history; reproduce the officer action in the demonstration.
+
+A fresh-machine import of the exact release package has not been independently smoke-tested. The local application was tested before export; the final ZIP/MPK release was published.
+
+### Suggested 3-minute judge demonstration
+
+1. **Normal case — ID 61:** show three model confidence pairs, both import-presence flags, no abstention and manual review despite low disagreement. Label mapping is UNVERIFIED.
+2. **Unusual case — ID 44221:** show purple abstention warning, numerical distance 7.47, POTENTIAL_OOD, ABSTAIN_HIGH_OOD and Senior Review.
+3. **Human oversight:** use Record Officer Decision to refer for senior review with a reason; open the Officer Decision Audit Trail. A prior referral can already exist in the developer's local database.
+4. **CAM:** Generate CAM opens the selected applicant's memo preview, not an automatically generated PDF.
+5. **What-if:** return to Review and show the arithmetic scenarios; 20,000 original loan, 35.85% loan-to-income ratio, 18,000/32.27% after 10% reduction and 16,000/28.68% after 20% reduction. This does not change the original record, scores or review route.
+
+### Actual local runtime screenshots
+
+**Normal applicant review**
+
+![Normal applicant review — ID 61](04_Mendix/screenshots/normal-review.jpg)
+
+**Officer decision and audit creation confirmation**
+
+![Senior review referral success confirmation](04_Mendix/screenshots/officer-referral.jpg)
+
+**CAM with OOD abstention**
+
+![Credit Assessment Memo for ID 44221 with purple abstention warning](04_Mendix/screenshots/cam-ood-preview.jpg)
+
+**Illustrative what-if scenario calculator**
+
+![Runtime test of original and reduced loan amount ratios](04_Mendix/screenshots/what-if-calculator.jpg)
+
+## Reproduce offline validation
+
+From the repository root, with Python 3.9+:
+
+```bash
+python 02_RapidMiner/evaluate_exports.py --dataset-dir 01_Dataset --predictions 05_Exports/model_predictions.csv --out 02_RapidMiner
+```
+
+See the commands in the [governance validation report](03_Decision_Engine/GOVERNANCE_VALIDATION_REPORT.md) for its independent checks and output chart. These scripts evaluate already exported predictions; they do not retrain or serve the models. The Altair live process depends on the original trained repository object; portability and live API inference are unverified.
+
+## Repository map
+
+| Folder | Contents |
+|---|---|
+| [01_Dataset](01_Dataset/) | Source/data splits and governance export |
+| [02_RapidMiner](02_RapidMiner/) | ML artifacts, evaluation scripts and reports |
+| [03_Decision_Engine](03_Decision_Engine/) | Governance/rule documentation and validation scripts |
+| [04_Mendix](04_Mendix/) | Technical handoff and genuine runtime screenshots; native package in Releases |
+| [05_Altair_Processes](05_Altair_Processes/) | Altair process artifacts |
+| [05_Exports](05_Exports/) | Canonical model prediction export |
+| [06_Presentation](06_Presentation/) | Presentation workstream |
+| [07_Documentation](07_Documentation/) | [Integration contract](07_Documentation/INTEGRATION_CONTRACT.md), [progress log](07_Documentation/PROGRESS_LOG.md), and shared documentation |
+
+Original workstream context: [Project master context](MASTER_CONTEXT.md) · [Member 1 — ML](TEAM1_CONTEXT_ML.md) · [Member 2 — Decision Intelligence](TEAM2_CONTEXT_DECISION_INTELLIGENCE.md) · [Member 3 — Mendix](TEAM3_CONTEXT_MENDIX.md).
+
+## Responsible use and limitations
+
+- **Unverified class semantics:** the team demo convention (False/0 = simulated approval, True/1 = simulated rejection) conflicts with reported source information. Preserve raw scores and predictions; do not silently invert values or use demo labels for automatic decisions.
+- Historical loan status is not repayment/default risk. No calibrated real-world probability, legally validated fairness claim or binding loan decision is supported.
+- OOD and disagreement thresholds are prototype rules. Rule indicators describe inputs, not causal model contributions or SHAP values. Age/gender are used for offline audit only; do not apply protected attributes to determine individual decisions.
+- The what-if calculator is illustrative arithmetic only. No live re-scoring, automated offers, loan tenure assumptions or automated PDF generation.
+- The Mendix build showed **0 errors, 0 deprecations, 29 warnings** before the final runtime test. Full role enforcement, negative-path coverage, production security, exact package re-import and live deployment remain unverified.
+- Keep raw data immutable, exclude target labels from live inference, investigate feature timing/leakage, do not expose credentials or private applicant data, and preserve human review and audit history.
+
+**Submission snapshot:** [v1.0 academic pre-release](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.0), 17 December 2026. README and screenshot documentation were refreshed subsequently; the tested native release binary was not changed.
