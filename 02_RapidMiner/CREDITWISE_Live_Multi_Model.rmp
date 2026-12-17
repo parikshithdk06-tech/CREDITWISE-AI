@@ -124,6 +124,20 @@
         <parameter key="keep_all_columns" value="true"/>
         <parameter key="default_time_zone" value="Asia/Calcutta"/>
       </operator>
+      <operator activated="true" class="write_csv" compatibility="12.2.002" expanded="true" height="82" name="Write CSV" width="90" x="983" y="340">
+        <parameter key="column_separator" value=","/>
+        <parameter key="write_attribute_names" value="true"/>
+        <parameter key="quote_nominal_values" value="true"/>
+        <parameter key="format_date_attributes" value="true"/>
+        <parameter key="date_format" value="yyyy-MM-dd HH:mm:ss"/>
+        <parameter key="append_to_file" value="false"/>
+        <parameter key="encoding" value="SYSTEM"/>
+      </operator>
+      <operator activated="true" class="write_file" compatibility="12.2.002" expanded="true" height="68" name="Write File" width="90" x="983" y="238">
+        <parameter key="resource_type" value="file"/>
+        <parameter key="filename" value="C:/Users/parik/OneDrive/Desktop/CREDITWISE_Live_Shield_Output.csv"/>
+        <parameter key="mime_type" value="application/octet-stream"/>
+      </operator>
       <connect from_op="Retrieve CREDITWISE_GBT_Trained_Model" from_port="output" to_op="Apply_GBT" to_port="model"/>
       <connect from_op="Create ExampleSet" from_port="output" to_op="Multiply" to_port="input"/>
       <connect from_op="Retrieve CREDITWISE_LR_Trained_Model" from_port="output" to_op="Apply_LR" to_port="model"/>
@@ -142,7 +156,9 @@
       <connect from_op="Select Attributes (3)" from_port="example set output" to_op="Cartesian Product (2)" to_port="right"/>
       <connect from_op="Cartesian Product" from_port="join" to_op="Cartesian Product (2)" to_port="left"/>
       <connect from_op="Cartesian Product (2)" from_port="join" to_op="Disagreement_Shield" to_port="table input"/>
-      <connect from_op="Disagreement_Shield" from_port="table output" to_port="result 1"/>
+      <connect from_op="Disagreement_Shield" from_port="table output" to_op="Write CSV" to_port="input"/>
+      <connect from_op="Write CSV" from_port="file" to_op="Write File" to_port="file"/>
+      <connect from_op="Write File" from_port="file" to_port="result 1"/>
       <portSpacing port="source_input 1" spacing="0"/>
       <portSpacing port="sink_result 1" spacing="0"/>
       <portSpacing port="sink_result 2" spacing="0"/>
