@@ -1,20 +1,24 @@
 # CREDITWISE AI — Member 3 Mendix implementation handoff
 
-**Status as of 17 December 2026, 17:06 IST (runtime evidence; subsequent final commit/export reported by developer):** working local academic prototype; core batch integration and officer workflow tested. Native app is in the Mendix Team Server repository, not in this GitHub repository. Do not use this prototype for real lending.
+**Status as of 17 December 2026, enhanced v1.2 release:** academic prototype deployed to Mendix Cloud; the developer confirmed the enhanced application works. Core batch integration and local officer workflow demonstrated. Native source remains in Mendix Team Server, with the exported package attached to the GitHub release. Do not use this prototype for real lending.
+
+- **Live application:** https://creditwiseai-sandbox.mxapps.io/ (authorized demo login required).
+- **Final enhanced package:** [`CREDITWISE_AI_Final_v4.mpk` (40.6 MB), pre-release v1.2](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.2). Release asset confirmed in the developer's GitHub screenshot at 20:47 IST; exact package contents and fresh-machine import not independently verified.
+- **Backup:** [v1.0 academic pre-release](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.0).
 
 ## Platform and source control
 
 - App: CREDITWISE AI, Mendix Studio Pro 11.12.9 Beta.
 - Main module: `MyFirstModule`. Native branch: `main`.
 - At 15:46 IST the developer completed Commit and Push; the Changes panel was empty and the IDE showed 0 incoming/0 outgoing commits. Commit message entered: `Integrate ML predictions, decision intelligence, applicant review, officer decisions and audit trail.` Native revision `fd46c90` was visible in the IDE History at 15:45. A later CAM commit and push completed by 16:53 (empty Changes and 0 incoming/0 outgoing; latest revision hash not captured).
-- Developer exported a local .mpk backup and subsequently reported exporting `CREDITWISE_AI_Final.mpk` with **No data** selected after the CAM commit. After the simulator test, the developer reported another native Commit and Push and export of the requested `CREDITWISE_AI_Final_v2.mpk` (No data); latest native SHA and actual exported filename/content have not been independently checked. The package itself is local and has not been uploaded to or independently opened from GitHub. To reproduce on another machine, import the package, run locally and import the two canonical CSVs in order.
-- GitHub documentation branch: `team3-mendix-final`, based on main commit `62eae8ed9388a7b39ddb2b245f2a8aefd1626055` (merged decision engine PR #2); canonical teammate models and CSVs are preserved. Supplemental offline ML and governance validation reports/scripts are included on this branch.
+- Developer exported a local .mpk backup and subsequently reported exporting `CREDITWISE_AI_Final.mpk` with **No data** selected after the CAM commit. After the simulator test, the developer reported another native Commit and Push and export of the requested `CREDITWISE_AI_Final_v2.mpk` (No data); latest native SHA and actual exported filename/content have not been independently checked. The v2 package is now attached to v1.0; the enhanced v4 package is attached to v1.2. The developer reported final enhanced publish and successful app access. A fresh-machine import of v4 and the export data-selection setting have not been independently verified. If the database is empty, import the two canonical CSVs once in order.
+- GitHub documentation branch `team3-mendix-final` was merged through PR #3 into `main`. Canonical teammate models and CSVs are preserved; supplemental offline ML and governance validation reports/scripts remain available. GitHub release v1.2 is the enhanced binary distribution; README on `main` includes the updated deployment and demonstration instructions.
 
 ## Implemented features
 
 | Area | Status |
 |---|---|
-| Dashboard and loan application table | Implemented and previously demonstrated |
+| Dashboard and loan application table | Implemented; live database KPI counters and OOD donut chart demonstrated locally; enhanced cloud app working per developer |
 | Model and governance CSV upload/import | Implemented; matched inputs by Application_ID |
 | Applicant review | Tested, displays source scores, governance flags and separate human decision |
 | Model disagreement and purple abstention | Tested for normal and potential-OOD records |
@@ -23,8 +27,10 @@
 | Source control and local app backup | Completed by developer |
 | Credit Assessment Memo (CAM) | Read-only applicant-linked memo page, successfully opened for ID 44221; automatic PDF generation not implemented or tested |
 | Counterfactual what-if calculator | Implemented and runtime-tested with preset 10% and 20% loan amount reductions; no ML re-scoring, interactive inputs or offers |
-| Advanced monitoring, risk appetite and reason-code UI | Deferred or partial; offline governance analysis is not deployed to Mendix |
-| Production security, exhaustive negative tests | Not verified; local demo only |
+| Rule-based explainability UI | Implemented on applicant review; conditional prototype indicators, not ML attribution |
+| AI Confidence Shield | Conditional amber CAM warning for OOD or abstention; positive test demonstrated; not an enforced transaction restriction |
+| Advanced fairness/drift monitoring and risk appetite | Deferred or partial; offline validation is not a live monitoring or scoring pipeline |
+| Production security, exhaustive negative tests | Not verified; academic cloud Sandbox only |
 
 ## Existing implementation — do not rebuild
 
@@ -45,6 +51,18 @@ The model import creates only new Application_ID records and skips existing IDs.
 On `MyFirstModule.LoanApplication_Review`, the developer inserted a heading Counterfactual What-if Simulator and text widget `text3` within the existing LoanApplication data view, above Back. Text template parameter is a conditional Mendix expression using Applicant_Income and Loan_Amount; with positive income, it computes the original loan/income percentage and the amount and ratio after 10% and 20% reductions, rounded to two decimals. For nonpositive income the intended fallback is Simulation unavailable: income must be positive. The screen explicitly states: Illustrative scenarios only. Not re-scored by the ML model. Human review required. No new entity, microflow, mutation, or automated decision is required for this display. The original applicant and audit history are unchanged.
 
 At 17:05 the IDE showed zero errors, zero deprecations and 29 warnings. At 17:06 the local runtime showed original ratio 35.85%, reduced amount 18,000 (32.27%), and reduced amount 16,000 (28.68%), consistent with the test applicant's income 55,787 and loan 20,000. The zero-income branch was not runtime-tested. This is a tested arithmetic scenario preview, not an individualized lending recommendation, model-based counterfactual, or a guarantee of approval. Developer reported the native commit/push and final export completed after testing; final native SHA not captured.
+
+### Enhanced live governance dashboard (v1.2)
+
+`DashboardSummary` retains existing fields and adds Integer `OODCount` and `AbstentionCount`. `DS_DashboardSummary` retrieves LoanApplication records with `[OOD_Flag = true()]` and `[Abstention_Flag = true()]`, counts the lists and sets the corresponding summary attributes. `Home_Web` binds four KPI cards to TotalApplications, OODCount, AbstentionCount and PendingDecisions. The nonpersistent summary is calculated from the application database, not hardcoded.
+
+`DS_RiskDistribution` reuses the existing chart helper entity and groups application records by OOD_Flag false/true. The two categories are Not flagged as OOD and Potential OOD; the medium-risk grouping was removed. This avoids equating non-OOD with low risk. A false flag can include unassessed/test records; OOD and abstention may overlap.
+
+Reported local runtime at 20:23 IST: 6,753 applications, 338 OOD flags, 69 abstentions, 6,749 pending officer decisions. Donut chart: 6,415 not flagged (94.99%), 338 potential OOD (5.01%). These numbers reflect the local database, not the canonical validation count or necessarily the cloud database.
+
+### Rule-based indicators and AI Confidence Shield
+
+Review displays prototype input indicators and the explicit notice that these are not ML feature attributions. CAM contains the conditional warning heading and description for `OOD_Flag or Abstention_Flag`, with amber styling to distinguish review warnings from rejection decisions. Application 44221 displayed the warning in the local positive test. The warning communicates that high raw model confidence does not establish reliability; it neither changes the applicant nor computes a new score nor automatically determines an officer decision. Complete single-flag/negative-path and cloud audit tests remain unverified.
 
 ## Reproducible data integration
 
@@ -75,11 +93,12 @@ Source distribution: 5,189 ELIGIBLE_FOR_NORMAL_EVALUATION; 1,223 MANUAL_REVIEW_H
 
 ## Final submission and demo instructions
 
-- Deadline communicated by developer: **17:15 IST, 17 Dec 2026**. No new native branch required: the CAM was added and committed on native main. Earlier separate teammate implementation was not started; do not claim it was merged.
-- Submit the developer's latest locally exported `CREDITWISE_AI_Final_v2.mpk` (confirm filename; earlier `CREDITWISE_AI_Final.mpk` is the pre-simulator backup) together with the two canonical CSVs and this repository/documentation. The GitHub branch contains text, CSVs and code, **not the native app package**. The no-data package excludes imported applicants and audit records. Do not assume judges can access a private repository or the developer's localhost.
-- On a fresh machine: import the package using matching Studio Pro 11.12.9 Beta, run locally, then import both CSVs in order as above. Existing demo records and audit history must be recreated through the actual workflow. A clean-machine import of the final export has not been independently tested.
-- Suggested demo: Home → Loan Applications → ID 61 (normal case, raw scores, manual review) → ID 44221 (purple abstention) → Record Officer Decision (senior referral with reason, if still pending) → audit trail → Generate CAM → return to Review and scroll to the illustrative what-if calculator.
+- The developer reported submitting the live link, later publishing the enhanced version to the same Sandbox and confirming it works. Any post-submission changes must be permitted by the organizers. Do not delete the Sandbox or repeatedly import populated data.
+- Use the live application and [v1.2 package](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.2) with the two canonical CSVs and this repository/documentation. Share authorized demo credentials privately; never publish passwords. GitHub release assets are separate from the source archive.
+- The initial cloud import results showed 6,750 model applications created and 6,750 Decision Intelligence updates, zero skipped for each. Verify the deployed data and use the existing records if present. Cloud and local databases are separate.
+- On a fresh machine: import the v4 package using matching Studio Pro 11.12.9 Beta, run locally, and import both CSVs only if the database is empty. Recreate absent test audit records through the actual workflow. The exact v4 clean-machine import has not been independently tested.
+- Suggested demo: Home dashboard (live counts and OOD donut) → Loan Applications → ID 61 (raw scores, manual review) → ID 44221 (purple abstention and CAM Confidence Shield despite high GBT confidence) → Record Officer Decision (senior referral with reason on a designated pending demo record) → audit trail → Generate CAM → return to Review and show rule indicators and illustrative what-if calculator.
 - See [ML evaluation](../02_RapidMiner/ML_EVALUATION_REPORT.md) and [governance validation](../03_Decision_Engine/GOVERNANCE_VALIDATION_REPORT.md) for offline reproducibility, group metrics, rule indicators, calibration diagnostics and limitations.
-- Deferred or unverified: verified dataset-label semantics, live prediction API and model portability, live monitoring, interactive what-if inputs, ML-based counterfactual re-scoring and dynamic offers, calibrated confidence thresholds, production authorization, fully integrated risk appetite and comprehensive runtime tests. Do not claim these as completed. No production deployment or real lending use.
+- Deferred or unverified: verified dataset-label semantics, live prediction API and model portability, live model-drift/fairness monitoring beyond the governance flags, interactive what-if inputs, ML-based counterfactual re-scoring and dynamic offers, calibrated confidence thresholds, production authorization, fully integrated risk appetite and comprehensive runtime tests. Do not claim these as completed. No production deployment or real lending use.
 
 Receiving developer/AI: reuse existing app, follow actual screenshot/IDE identifiers, guide one step at a time, and avoid inventing missing features or treating demo scores as validated.
