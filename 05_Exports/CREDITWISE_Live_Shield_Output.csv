@@ -1,0 +1,2 @@
+"RF_False","RF_True","RF_Prediction","LR_False","LR_True","LR_Prediction","GBT_False","GBT_True","GBT_Prediction","Model_Disagreement","GBT_Confidence","Low_Confidence","Shield_Recommendation","Model_Agreement_Percent","Shield_Reason","Human_Review_Required"
+0.7251744529990113,0.2748255470009888,"false",0.5546767589494439,0.44532324105055615,"false",0.49902716962029015,0.5009728303797099,"true","Yes",0.5009728303797099,"Yes","Manual Review",66.67,"Model disagreement and low confidence","Yes"
