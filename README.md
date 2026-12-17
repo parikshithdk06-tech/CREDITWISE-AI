@@ -11,14 +11,16 @@ CREDITWISE AI combines three machine-learning models, an uncertainty-aware decis
 
 | Resource | Link |
 |---|---|
-| Submission package (Mendix, 40.6 MB) | [Download CREDITWISE_AI_Final_v2.mpk from release v1.0](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.0) |
+| Live Mendix demonstration | [Open CREDITWISE AI](https://creditwiseai-sandbox.mxapps.io/) (authorized login required) |
+| Enhanced submission package (Mendix, 40.6 MB) | [Download CREDITWISE_AI_Final_v4.mpk from pre-release v1.2](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.2) |
+| Earlier backup package | [Release v1.0](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.0) |
 | Model prediction CSV | [05_Exports/model_predictions.csv](05_Exports/model_predictions.csv) |
 | Governance CSV | [01_Dataset/CREDITWISE_Final_Decision_Intelligence.csv](01_Dataset/CREDITWISE_Final_Decision_Intelligence.csv) |
 | Technical implementation and demo | [Mendix handoff](04_Mendix/IMPLEMENTATION_HANDOFF.md) |
 | ML evaluation / model card | [ML evaluation report](02_RapidMiner/ML_EVALUATION_REPORT.md) |
 | Governance and responsible-AI evidence | [Governance validation report](03_Decision_Engine/GOVERNANCE_VALIDATION_REPORT.md) |
 
-The published v1.0 pre-release contains the final native Mendix application package, alongside the GitHub source archive. The package was exported **without data**; reimport the two CSVs to rebuild the demonstration data. The earlier handoff describes the pre-release export checkpoint. Repository and release access require appropriate GitHub permissions.
+The v1.2 pre-release contains the enhanced native Mendix application package `CREDITWISE_AI_Final_v4.mpk`, alongside the GitHub source archive. The earlier v1.0 package was exported without data; if a fresh v1.2 installation is empty, import the two canonical CSVs once to reconstruct the demonstration dataset. The live Sandbox was populated with both canonical exports (6,750 applications imported and 6,750 governance updates, zero skipped in each) and the developer confirmed the enhanced deployment is working. Local and cloud databases are separate. The earlier handoff describes the original export checkpoint. Repository and release access require appropriate permissions; obtain demo credentials privately from the team.
 
 ## System architecture
 
@@ -35,6 +37,8 @@ flowchart LR
     H --> I["Human officer decision"]
     I --> J["Timestamped audit trail"]
     H --> K["Illustrative what-if calculator"]
+    G --> L["Executive dashboard: live counts and OOD chart"]
+    H --> M["Conditional AI Confidence Shield"]
 ```
 
 **Technology:** Altair AI Studio (formerly RapidMiner), Mendix Studio Pro **11.12.9 Beta**, CSV batch integration, Git/GitHub, and Python 3.9+ standard-library scripts for offline reproducibility.
@@ -45,13 +49,30 @@ flowchart LR
 |---|---|
 | Logistic Regression, Random Forest and Gradient Boosted Trees | Imported validation predictions and raw class confidence pairs displayed; GBT selected by the ML workstream |
 | Decision Intelligence | Numerical OOD, disagreement, final support status and senior-review abstention imported |
-| Applicant review / dashboard | Implemented; applicant-level review tested with normal and OOD examples |
+| Applicant review | Implemented; applicant-level review tested with normal and OOD examples |
+| Executive Dashboard | Database-derived application, OOD, abstention and pending-officer counts; two-category OOD donut chart tested locally |
+| AI Confidence Shield | Conditional CAM warning appears for OOD or abstention flags; demonstrated on ID 44221; warning, not an enforced approval restriction |
 | Human-in-the-loop | Senior referral with reason and separate officer decision tested |
 | Audit trail | Officer referral success and associated audit record confirmed by developer |
 | Credit Assessment Memo (CAM) | Applicant-linked, read-only on-screen preview tested |
 | Counterfactual what-if | Tested preset loan reduction arithmetic at 10% and 20%; no ML re-scoring or approval promise |
-| Explainability, fairness and monitoring | Reproducible **offline** rule indicators, subgroup diagnostics and training-reference mean comparisons; not integrated live dashboards |
-| Risk-appetite profiles, calibrated confidence shield, live inference and dynamic offers | Partial, deferred or unverified; not claimed as production-ready |
+| Explainability and monitoring | On-screen rule-based indicators and database-derived governance dashboard; offline subgroup diagnostics and training-reference comparisons |
+| Risk-appetite profiles, calibrated confidence scoring, live inference and dynamic offers | Partial, deferred or unverified; not claimed as production-ready |
+
+## Executive Dashboard — enhanced v1.2
+
+The home dashboard presents governance KPIs from current application records and the OOD Detection Overview donut chart. In the latest reported local runtime test, it showed:
+
+| Metric | Local test result |
+|---|---:|
+| Total applications | 6,753 |
+| Potential OOD (flagged) | 338 |
+| AI abstentions | 69 |
+| Pending officer decisions | 6,749 |
+| Not flagged as OOD | 6,415 (94.99%) |
+| Potential OOD | 338 (5.01%) |
+
+These are local runtime observations, not the canonical 6,750-row validation statistics or guaranteed cloud counts. A record not flagged as OOD is not necessarily in-distribution, low risk, evaluated, or approved; OOD and abstention may overlap. The amber Confidence Shield in the CAM is displayed when `OOD_Flag` or `Abstention_Flag` is true. It reminds the officer that high model confidence alone does not establish decision reliability. Model labels remain unverified, and human review remains required.
 
 ## Data and integration evidence
 
@@ -90,23 +111,30 @@ Full evidence: [ML evaluation report](02_RapidMiner/ML_EVALUATION_REPORT.md) · 
 
 ## Run the Mendix demonstration
 
-1. Download `CREDITWISE_AI_Final_v2.mpk` from [release v1.0](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.0). Import/open it in Mendix Studio Pro **11.12.9 Beta**.
-2. Run the application locally and select **View App**. Do not assume the developer's localhost is remotely hosted.
-3. From Loan Applications, use the existing model import workflow to upload [model_predictions.csv](05_Exports/model_predictions.csv) (**comma delimiter**).
-4. Use the Decision Intelligence import workflow to upload [CREDITWISE_Final_Decision_Intelligence.csv](01_Dataset/CREDITWISE_Final_Decision_Intelligence.csv) (**semicolon delimiter**).
-5. Import/join by `Application_ID`, never row order. Verify raw-score and governance presence on a known ID. The no-data package does not contain the developer's local audit history; reproduce the officer action in the demonstration.
+For the hosted demonstration, open [the live application](https://creditwiseai-sandbox.mxapps.io/) using authorized demo access. Do not reimport the CSVs if records are already present.
 
-A fresh-machine import of the exact release package has not been independently smoke-tested. The local application was tested before export; the final ZIP/MPK release was published.
+For a local demonstration:
+
+1. Download `CREDITWISE_AI_Final_v4.mpk` from [pre-release v1.2](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.2). Import/open it in Mendix Studio Pro **11.12.9 Beta**.
+2. Run the application locally and select **View App**. Do not assume the developer's localhost is remotely hosted.
+3. If the local database is empty, from Loan Applications use the existing model import workflow to upload [model_predictions.csv](05_Exports/model_predictions.csv) (**comma delimiter**).
+4. Use the Decision Intelligence import workflow to upload [CREDITWISE_Final_Decision_Intelligence.csv](01_Dataset/CREDITWISE_Final_Decision_Intelligence.csv) (**semicolon delimiter**).
+5. Import/join by `Application_ID`, never row order. Verify raw-score and governance presence on a known ID. If audit history is absent, reproduce an officer action using a designated academic test record.
+
+A fresh-machine import of the exact v1.2 package has not been independently smoke-tested. Local dashboard and Confidence Shield tests were reported before export, and the developer confirmed the enhanced cloud deployment is working. Comprehensive cloud negative-path, role and audit testing remains unverified.
 
 ### Suggested 3-minute judge demonstration
 
-1. **Normal case — ID 61:** show three model confidence pairs, both import-presence flags, no abstention and manual review despite low disagreement. Label mapping is UNVERIFIED.
-2. **Unusual case — ID 44221:** show purple abstention warning, numerical distance 7.47, POTENTIAL_OOD, ABSTAIN_HIGH_OOD and Senior Review.
-3. **Human oversight:** use Record Officer Decision to refer for senior review with a reason; open the Officer Decision Audit Trail. A prior referral can already exist in the developer's local database.
-4. **CAM:** Generate CAM opens the selected applicant's memo preview, not an automatically generated PDF.
-5. **What-if:** return to Review and show the arithmetic scenarios; 20,000 original loan, 35.85% loan-to-income ratio, 18,000/32.27% after 10% reduction and 16,000/28.68% after 20% reduction. This does not change the original record, scores or review route.
+1. **Executive overview:** show the live KPI cards and OOD donut chart. Explain that flagged cases require review and the non-flagged group is not an approval category.
+2. **Normal case — ID 61:** show three model confidence pairs, both import-presence flags, no abstention and manual review despite low disagreement. Label mapping is UNVERIFIED.
+3. **Unusual case — ID 44221:** show the amber Confidence Shield in CAM, purple abstention warning, numerical distance 7.47, POTENTIAL_OOD, ABSTAIN_HIGH_OOD and Senior Review. Contrast high GBT class confidence with unfamiliarity.
+4. **Human oversight:** use Record Officer Decision to refer for senior review with a reason; open the Officer Decision Audit Trail. A prior referral can already exist in the developer's local database.
+5. **CAM:** Generate CAM opens the selected applicant's memo preview, not an automatically generated PDF.
+6. **What-if:** return to Review and show the arithmetic scenarios; 20,000 original loan, 35.85% loan-to-income ratio, 18,000/32.27% after 10% reduction and 16,000/28.68% after 20% reduction. This does not change the original record, scores or review route.
 
-### Actual local runtime screenshots
+### Actual local runtime screenshots (earlier prototype checkpoint)
+
+These images document tested features before the v1.2 dashboard and Confidence Shield enhancements; the latest interface is available in the deployed application.
 
 **Normal applicant review**
 
@@ -155,7 +183,7 @@ Original workstream context: [Project master context](MASTER_CONTEXT.md) · [Mem
 - Historical loan status is not repayment/default risk. No calibrated real-world probability, legally validated fairness claim or binding loan decision is supported.
 - OOD and disagreement thresholds are prototype rules. Rule indicators describe inputs, not causal model contributions or SHAP values. Age/gender are used for offline audit only; do not apply protected attributes to determine individual decisions.
 - The what-if calculator is illustrative arithmetic only. No live re-scoring, automated offers, loan tenure assumptions or automated PDF generation.
-- The Mendix build showed **0 errors, 0 deprecations, 29 warnings** before the final runtime test. Full role enforcement, negative-path coverage, production security, exact package re-import and live deployment remain unverified.
+- The earlier Mendix build showed **0 errors, 0 deprecations, 29 warnings** before its runtime test. Full role enforcement, negative-path coverage, production security, exact v1.2 package re-import and comprehensive cloud verification remain unverified. The Confidence Shield is an informational warning, not a transaction or authorization control.
 - Keep raw data immutable, exclude target labels from live inference, investigate feature timing/leakage, do not expose credentials or private applicant data, and preserve human review and audit history.
 
-**Submission snapshot:** [v1.0 academic pre-release](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.0), 17 December 2026. README and screenshot documentation were refreshed subsequently; the tested native release binary was not changed.
+**Enhanced submission snapshot:** [v1.2 academic pre-release](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.2), 17 December 2026, with `CREDITWISE_AI_Final_v4.mpk`. [v1.0](https://github.com/parikshithdk06-tech/CREDITWISE-AI/releases/tag/v1.0) remains an earlier backup.
