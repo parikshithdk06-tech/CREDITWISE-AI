@@ -99,3 +99,12 @@ Revised task allocation: busy teammate is the ML workstream owner; the Mendix in
 - Native Commit and Push at 16:53 IST confirmed by empty Changes panel and zero incoming/outgoing. Commit message: Add Credit Assessment Memo and integrate applicant review workflow. Latest native hash not captured. Developer subsequently reported final no-data .mpk export complete; binary remains local, not verified in GitHub. Inline styling change was not separately runtime-tested.
 - Final deadline revised to 17:15 IST. Counterfactual, dynamic offers and advanced monitoring UI remain deferred. Supplemental ML/governance validation artifacts are offline; original label semantics remain unverified. No automated credit decisions or production deployment.
 - Final instructions and evidence: [Mendix handoff](../04_Mendix/IMPLEMENTATION_HANDOFF.md).
+
+
+## 17 December 2026 — final what-if calculator and submission freeze
+
+- Implemented preset loan-reduction scenario display on the existing `LoanApplication_Review` data view using text widget `text3` and a conditional expression; no record changes or ML re-scoring. The original review/CAM and officer/audit workflow remain in place.
+- IDE screenshot at 17:05 IST: 0 errors, 0 deprecations, 29 warnings. Runtime screenshot at 17:06 IST: original loan-to-income ratio 35.85%, 10% reduction to 18,000 (32.27%), 20% reduction to 16,000 (28.68%), with visible illustrative-only, no-re-scoring and human-review notice. Values match the earlier ID 44221 inputs; the screenshot is cropped below the ID. Nonpositive income fallback not runtime-tested.
+- Developer reported final native Commit and Push and export completed after the test. Requested final package filename: `CREDITWISE_AI_Final_v2.mpk`, No data; confirm actual filename. Final native commit hash not available; binary not uploaded to GitHub or independently reopened. Package must be submitted separately (along with canonical CSVs), or manually uploaded if repository permissions and size allow.
+- Submission deadline: 17:15 IST. Freeze optional features. Final prototype supports batch predictions, decision intelligence, human decision/audit, CAM preview and illustrative what-if arithmetic. Advanced monitoring remains offline; no live inference, automated PDF generation, model-based counterfactual, verified label semantics, or production lending claim.
+- For exact startup and demo sequence, see [Mendix handoff](../04_Mendix/IMPLEMENTATION_HANDOFF.md).
