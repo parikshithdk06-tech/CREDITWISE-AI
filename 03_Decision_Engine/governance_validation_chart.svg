@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590" viewBox="0 0 1000 590">
+<rect width="1000" height="590" fill="#fff"/>
+<g font-family="Arial, sans-serif" fill="#14233c">
+<text x="32" y="36" font-size="23" font-weight="bold">CREDITWISE AI — validation evidence (n=6,750)</text>
+<text x="32" y="70" font-size="18" font-weight="bold">Imported governance routes</text>
+<text x="32" y="116" font-size="14">Normal evaluation eligibility</text>
+<rect x="330" y="98" width="403.59" height="23" rx="3" fill="#245b83"/>
+<text x="743.59" y="116" font-size="14">5,189 (76.9%)</text>
+<text x="32" y="158" font-size="14">High disagreement review</text>
+<rect x="330" y="140" width="95.12" height="23" rx="3" fill="#245b83"/>
+<text x="435.12" y="158" font-size="14">1,223 (18.1%)</text>
+<text x="32" y="200" font-size="14">Elevated OOD review</text>
+<rect x="330" y="182" width="21.00" height="23" rx="3" fill="#245b83"/>
+<text x="361.00" y="200" font-size="14">270 (4.0%)</text>
+<text x="32" y="242" font-size="14">Potential OOD abstention</text>
+<rect x="330" y="224" width="5.29" height="23" rx="3" fill="#6542b6"/>
+<text x="345.29" y="242" font-size="14">68 (1.0%)</text>
+<text x="32" y="305" font-size="18" font-weight="bold">Rule indicators (not model attribution)</text>
+<text x="32" y="351" font-size="14">High Loan To Income</text>
+<rect x="330" y="333" width="4.51" height="23" rx="3" fill="#297d77"/>
+<text x="344.51" y="351" font-size="14">58 (0.9%)</text>
+<text x="32" y="393" font-size="14">Low Credit Score</text>
+<rect x="330" y="375" width="128.02" height="23" rx="3" fill="#297d77"/>
+<text x="468.02" y="393" font-size="14">1,646 (24.4%)</text>
+<text x="32" y="435" font-size="14">Limited Credit History</text>
+<rect x="330" y="417" width="72.49" height="23" rx="3" fill="#297d77"/>
+<text x="412.49" y="435" font-size="14">932 (13.8%)</text>
+<text x="32" y="477" font-size="14">Limited Employment Experience</text>
+<rect x="330" y="459" width="113.17" height="23" rx="3" fill="#297d77"/>
+<text x="453.17" y="477" font-size="14">1,455 (21.6%)</text>
+<text x="32" y="563" font-size="13" fill="#4b5563">Offline validation sample; rule indicators may overlap. No causal or lending-approval claims.</text>
+</g></svg>
