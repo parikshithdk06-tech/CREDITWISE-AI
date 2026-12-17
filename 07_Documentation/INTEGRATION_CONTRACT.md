@@ -27,11 +27,11 @@ Additional fields:
 - `Age`, `Gender`: Fairness-audit fields only; not primary model inputs. Availability depends on the complete audit dataset.
 - `Actual_Label`: Historical approval outcome, offline evaluation only. Never use as a live inference input.
 
-The historical target mapping is provisionally True = APPROVED and False = REJECTED. Original publisher documentation has not been confirmed.
+Project convention (Member 1 override): False / 0 = APPROVED; True / 1 = REJECTED. Original publisher documentation has not been independently confirmed. All approval scores must use confidence(false); rejection scores use confidence(true). Do not swap raw class confidence values. Boolean model predictions retain raw label semantics (false = approved, true = rejected). Existing exports must be checked and regenerated if their approval-score direction is inconsistent. Probability spread is unchanged by consistently complementing all three scores, but directional decision tiers are not.
 
 ## Model outputs
 
-All three models must produce approval probabilities on a 0–1 scale.
+All three models must produce approval scores (confidence(false)) on a 0–1 scale. These are uncalibrated unless calibration is demonstrated.
 
 | Field | Type | Owner | Notes |
 |---|---|---|---|
