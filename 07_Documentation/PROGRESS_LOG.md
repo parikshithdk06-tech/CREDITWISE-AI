@@ -67,3 +67,15 @@ Use:
 **Remaining:** teammate native branches and feature integration (CAM, offer/monitoring where implemented), combined smoke test, final export/package and submission by 16:15 IST. Do not claim missing features or production security completed; original dataset label interpretation is unresolved and reversed demo scores must remain clearly separate from human decisions. No automatic credit decision.
 
 **GitHub:** documentation-only branch `team3-mendix-final`, based on main after Team 2 PR #2. Teammate data/model files preserved.
+
+
+## 17 December 2026 — supplemental responsible-AI validation
+
+Member 3's existing Altair decision engine and canonical governance CSV remain unchanged. The integration developer took over the remaining validation/documentation work; all additional checks are offline, reproducible and not deployed to the Mendix runtime.
+
+- [Validation script](../03_Decision_Engine/validate_governance.py), [executed report](../03_Decision_Engine/GOVERNANCE_VALIDATION_REPORT.md) and [chart](../03_Decision_Engine/governance_validation_chart.svg) added.
+- Recomputed numerical distance, same-class score spread, raw class disagreement and all final route classifications on 6,750 matched rows: zero inconsistencies. 16 synthetic routing/validation tests passed.
+- Supplemental low-confidence prototype: descriptive validation 10th-percentile cutoff 0.71515134; 675 raw maximum-confidence scores at or below it; 373 otherwise-normal records would be flagged for review. Not independently calibrated, not imported or used to make lending decisions.
+- Reproduced four documented rule indicators and descriptive group metrics on raw True labels; no SHAP or causal attribution. Age/gender used for audit only. Small >50 subgroup has unusually high abstention; investigate without using it in individual decisions.
+- Recomputed mean shifts from exported values: Loan Amount validation mean 9,647.63 vs reported rounded training mean 9,558.804 (+0.93%); supersedes the unverified zero shift in monitoring.md. Not live drift.
+- Revised submission deadline communicated by developer: 16:45 IST, 17 Dec. Preserve existing native app and raw CSVs; final merged runtime and packaging to be checked by team. No production deployment or real lending claims.
