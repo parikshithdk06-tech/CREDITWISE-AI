@@ -79,3 +79,14 @@ Member 3's existing Altair decision engine and canonical governance CSV remain u
 - Reproduced four documented rule indicators and descriptive group metrics on raw True labels; no SHAP or causal attribution. Age/gender used for audit only. Small >50 subgroup has unusually high abstention; investigate without using it in individual decisions.
 - Recomputed mean shifts from exported values: Loan Amount validation mean 9,647.63 vs reported rounded training mean 9,558.804 (+0.93%); supersedes the unverified zero shift in monitoring.md. Not live drift.
 - Revised submission deadline communicated by developer: 16:45 IST, 17 Dec. Preserve existing native app and raw CSVs; final merged runtime and packaging to be checked by team. No production deployment or real lending claims.
+
+
+## 17 December 2026 — supplemental ML evaluation
+
+Revised task allocation: busy teammate is the ML workstream owner; the Mendix integrator has supplied supplementary reproducible evidence rather than rerun the existing Altair training.
+
+- [Evaluation script](../02_RapidMiner/evaluate_exports.py), [ML model card and evaluation report](../02_RapidMiner/ML_EVALUATION_REPORT.md), [comparison CSV](../02_RapidMiner/validation_model_comparison.csv), [validation reliability diagram](../02_RapidMiner/validation_reliability.svg) added.
+- Checked 31,500/6,750/6,750 train/validation/test rows, disjoint IDs, exact match of validation prediction IDs, labels and nine features. All six score columns finite within [0,1], complementary score pairs; five deterministic metric checks passed. This does not prove preprocessing leakage absent.
+- Raw-True validation ROC-AUC/F1/Brier: LR 0.7853/0.5507/0.1297, RF 0.8567/0.6269/0.0969, GBT 0.8771/0.6810/0.0917. GBT best validation AUC/F1/Brier; RF highest accuracy. Held-out GBT 87.47% accuracy and .891 ROC-AUC remain original team-reported; held-out score-level AP/calibration not independently verified.
+- No model retraining, label reversal, canonical input changes or newly generated test scores. Live Altair process depends on original trained repository object. All raw label semantics remain UNVERIFIED; no default probability or real lending claim.
+- Latest submission deadline communicated by developer: 17:00 IST, 17 Dec. Final Mendix native merge and package remain separate from GitHub documentation branch.
